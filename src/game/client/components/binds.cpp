@@ -308,6 +308,8 @@ void CBinds::SetDefaults()
 	Bind(KEY_K, "kill");
 	Bind(KEY_Q, "say /spec");
 	Bind(KEY_P, "say /pause");
+	Bind(KEY_F, "toggle cl_avoid 0 1");
+	Bind(KEY_C, "toggle cl_aimbot 0 1");
 
 	g_Config.m_ClDDRaceBindsSet = 0;
 	SetDDRaceBinds(false);
