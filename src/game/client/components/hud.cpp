@@ -1734,6 +1734,32 @@ void CHud::OnRender()
 	}
 	RenderCursor();
 }
+	// === CUSTOM MOD ARRAYLIST (ACTIVE FEATURES) ===
+	{
+		float HudY = 12.0f;
+		const float FontSize = 6.0f;
+		TextRender()->TextColor(0.2f, 1.0f, 0.3f, 0.95f);
+
+		if(g_Config.m_ClAvoid)
+		{
+			const char *pText = "Avoid: ON";
+			float Width = TextRender()->TextWidth(FontSize, pText, -1, -1.0f);
+			TextRender()->Text(m_Width - Width - 8.0f, HudY, FontSize, pText, -1.0f);
+			HudY += FontSize + 2.5f;
+		}
+
+		if(g_Config.m_ClAimbot)
+		{
+			char aBuf[64];
+			str_format(aBuf, sizeof(aBuf), "Hook Aimbot [FOV: %d]: ON", g_Config.m_ClAimbotFov);
+			float Width = TextRender()->TextWidth(FontSize, aBuf, -1, -1.0f);
+			TextRender()->Text(m_Width - Width - 8.0f, HudY, FontSize, aBuf, -1.0f);
+			HudY += FontSize + 2.5f;
+		}
+
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
 
 void CHud::OnMessage(int MsgType, void *pRawMsg)
 {
