@@ -32,6 +32,29 @@ void CMenus::RenderSettingsDDNet(CUIRect MainView)
 	MainView.HSplitBottom(5.0f, &MainView, nullptr);
 #endif
 
+		// === CUSTOM MOD SETTINGS ===
+	CUIRect CustomMod;
+	MainView.HSplitTop(60.0f, &CustomMod, &MainView);
+	CustomMod.HSplitTop(25.0f, &Label, &CustomMod);
+	Ui()->DoLabel(&Label, "Custom Mod", 20.0f, TEXTALIGN_ML);
+	CustomMod.HSplitTop(5.0f, nullptr, &CustomMod);
+	CustomMod.VSplitMid(&Left, &Right, 20.0f);
+
+	Left.HSplitTop(20.0f, &Button, &Left);
+	if(DoButton_CheckBox(&g_Config.m_ClAvoid, "Enable Freeze Avoid [F]", g_Config.m_ClAvoid, &Button))
+	{
+		g_Config.m_ClAvoid ^= 1;
+	}
+
+	Right.HSplitTop(20.0f, &Button, &Right);
+	Button.VSplitMid(&LeftLeft, &Button);
+	if(DoButton_CheckBox(&g_Config.m_ClAimbot, "Hook Aimbot [C]", g_Config.m_ClAimbot, &LeftLeft))
+	{
+		g_Config.m_ClAimbot ^= 1;
+	}
+	Ui()->DoScrollbarOption(&g_Config.m_ClAimbotFov, &g_Config.m_ClAimbotFov, &Button, "FOV", 1, 110, &CUi::ms_LinearScrollbarScale, 0u, "°");
+
+
 	// demo
 	CUIRect Demo;
 	MainView.HSplitTop(110.0f, &Demo, &MainView);
