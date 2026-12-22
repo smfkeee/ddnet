@@ -808,3 +808,7 @@ MACRO_CONFIG_INT(ClVideoRecorderFPS, cl_video_recorder_fps, 60, 1, 1000, CFGFLAG
 /*
  * Add config variables for mods below this comment to avoid merge conflicts.
  */
+MACRO_CONFIG_INT(ClAvoid, cl_avoid, 0, 0, 1, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Enable automatic freeze avoidance")
+MACRO_CONFIG_INT(ClAimbot, cl_aimbot, 0, 0, 1, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Enable aimbot")
+MACRO_CONFIG_INT(ClAimbotFov, cl_aimbot_fov, 60, 1, 110, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Aimbot FOV angle (1 to 110)")
+MACRO_CONFIG_INT(ClCustomMenu, cl_custom_menu, 0, 0, 1, CFGFLAG_CLIENT, "Toggle custom mod menu")
